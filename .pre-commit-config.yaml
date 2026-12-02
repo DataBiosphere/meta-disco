@@ -1,0 +1,21 @@
+# Pre-commit hooks for Clever Canary repos.
+# Run `pre-commit install` once per clone to activate.
+#
+# gitleaks is the local secret-scanning layer. The hook runs the gitleaks
+# installed on the machine (brew install gitleaks), and the commit fails,
+# printing that install command, when gitleaks is not installed.
+repos:
+  - repo: local
+    hooks:
+      - id: gitleaks
+        name: gitleaks
+        entry: >-
+          sh -c 'command -v gitleaks >/dev/null
+          || { echo "gitleaks is required to commit: brew install gitleaks" >&2; exit 1; };
+          exec gitleaks git --pre-commit --redact --staged --verbose'
+        language: system
+        # Keep `pass_filenames: false`. gitleaks scans the staged diff itself,
+        # and with file names pre-commit can split a large commit across
+        # several runs of the hook, each scanning the same diff.
+        pass_filenames: false
+        stages: [pre-commit]

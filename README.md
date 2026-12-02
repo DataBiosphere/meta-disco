@@ -69,6 +69,15 @@ uv sync --extra tdr
 cd schema && uv sync
 ```
 
+Install gitleaks 8.20.0 or newer, which the pre-commit hook requires: `brew install gitleaks` (other platforms: see the [gitleaks install instructions](https://github.com/gitleaks/gitleaks#installing)).
+
+Then install pre-commit, and its hook once per clone:
+
+```bash
+brew install pre-commit
+pre-commit install
+```
+
 ### Validation Command
 
 The `validate` command checks if metadata files conform to the schema:
