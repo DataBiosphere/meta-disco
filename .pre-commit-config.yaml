@@ -2,8 +2,9 @@
 # Run `pre-commit install` once per clone to activate.
 #
 # gitleaks is the local secret-scanning layer. The hook runs the gitleaks
-# installed on the machine (brew install gitleaks), and the commit fails,
-# printing that install command, when gitleaks is not installed.
+# installed on the machine (brew install gitleaks). When gitleaks is not
+# installed, a commit that adds or changes a file fails, printing that
+# install command.
 repos:
   - repo: local
     hooks:
